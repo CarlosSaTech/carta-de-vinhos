@@ -19,7 +19,7 @@ A página lê arquivos da pasta `modelo/`, por isso precisa de um servidor local
 
     python -m http.server 8000
 
-Abra `http://localhost:8000` e escolha `exemplos/produtos_exemplo.csv`.
+Abra `http://localhost:8000` e clique em **Testar com dados de exemplo**.
 No VS Code, a extensão **Live Server** faz o mesmo.
 
 ## Tecnologias

@@ -166,3 +166,15 @@ waInput.addEventListener("change", () => { try { localStorage.setItem("adega_wha
 
 document.getElementById("generate-btn").addEventListener("click", () => processCsvAndDownload("zip"));
 document.getElementById("preview-btn").addEventListener("click", () => processCsvAndDownload("html"));
+
+// Botão de demonstração: busca a planilha fictícia do projeto e segue o fluxo normal
+document.getElementById("example-btn").addEventListener("click", async () => {
+  try {
+    const resposta = await fetch("exemplos/produtos_exemplo.csv");
+    if (!resposta.ok) throw new Error();
+    const conteudo = await resposta.blob();
+    handleSelectedFile(new File([conteudo], "produtos_exemplo.csv", { type: "text/csv" }));
+  } catch (e) {
+    showError("Não consegui abrir os dados de exemplo. Se estiver no seu computador, use um servidor local (veja o README).");
+  }
+});
