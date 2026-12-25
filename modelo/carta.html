@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adega Exemplo | Carta de Vinhos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+__CSS__
+  </style>
+</head>
+<body class="font-sans antialiased pb-28 selection:bg-wine-700 selection:text-white">
+
+  <!-- Cabeçalho Dark Luxury (Preto Obsidiana + Bordô Adega Exemplo) -->
+  <header class="bg-obsidian-950/95 backdrop-blur-md border-b border-obsidian-700/80 sticky top-0 z-30 shadow-lg shadow-black/50">
+    <div class="max-w-6xl mx-auto px-4 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Selo Branco com borda Dourada/Bordô preservando a logo original -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white p-1.5 shadow-md ring-1 ring-gold-400/50 shrink-0 flex items-center justify-center overflow-hidden">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 6h20c0 12-4 19-9 20v13h7v3H16v-3h7V26c-5-1-9-8-9-20z' fill='%238b1e3f'/%3E%3C/svg%3E"
+              alt="Logo Adega Exemplo"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold truncate">Adega Exemplo</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight truncate">Carta de Vinhos</h1>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <span id="total-count-badge" class="inline-flex items-center gap-1.5 text-xs bg-obsidian-850 border border-obsidian-700 text-stone-200 px-3 py-1.5 rounded-full font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="visible-count">__TOTAL__</span> rótulos
+          </span>
+        </div>
+      </div>
+
+      <!-- Busca e Ordenação -->
+      <div class="mt-3 flex flex-col lg:flex-row gap-2">
+        <div class="flex gap-2 flex-1 min-w-0">
+          <div class="relative flex-1">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar por vinho, uva ou país..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-400 focus:outline-none focus:border-wine-600 focus:ring-1 focus:ring-wine-600 transition"
+          />
+        </div>
+          <button id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel" class="sm:hidden shrink-0 min-h-[44px] px-3.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-sm font-semibold text-stone-200 inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            Filtros
+            <span id="filters-badge" style="display:none" class="min-w-[20px] h-5 px-1.5 rounded-full bg-wine-700 text-white text-[11px] font-bold items-center justify-center">0</span>
+          </button>
+        </div>
+        <div id="filters-panel" class="grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap">
+          <select id="country-filter" class="col-span-1 w-full sm:w-auto sm:flex-1 sm:min-w-0 lg:flex-none lg:w-48 xl:w-52 px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-stone-200 focus:outline-none focus:border-wine-600">
+            <option value="TODOS">Todos os países</option>
+          </select>
+          <select id="grape-filter" class="col-span-1 w-full sm:w-auto sm:flex-1 sm:min-w-0 lg:flex-none lg:w-44 xl:w-48 px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-stone-200 focus:outline-none focus:border-wine-600">
+            <option value="">Todas as uvas</option>
+          </select>
+          <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5 sm:flex-none">
+            <span class="text-xs font-semibold text-stone-300 shrink-0">R$</span>
+            <input id="price-min" type="text" inputmode="numeric" autocomplete="off" placeholder="de" aria-label="Preço mínimo em reais" class="w-full sm:w-20 min-w-0 px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-wine-600" />
+            <span class="text-xs font-semibold text-stone-300 shrink-0">até</span>
+            <input id="price-max" type="text" inputmode="numeric" autocomplete="off" placeholder="até" aria-label="Preço máximo em reais" class="w-full sm:w-20 min-w-0 px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-wine-600" />
+          </div>
+          <select id="sort-select" class="col-span-2 sm:col-span-1 w-full sm:w-auto sm:flex-1 sm:min-w-0 lg:flex-none lg:w-36 xl:w-40 px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-stone-200 focus:outline-none focus:border-wine-600">
+            <option value="nome">Ordenar: A - Z</option>
+            <option value="menor_preco">Menor preço</option>
+            <option value="maior_preco">Maior preço</option>
+          </select>
+          <button id="clear-filters" type="button" class="hidden col-span-2 sm:col-span-1 self-center text-xs text-gold-400 underline cursor-pointer min-h-[32px] sm:shrink-0"><span class="sm:hidden">Limpar filtros</span><span class="hidden sm:inline">Limpar</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Abas de Tipo (Estilo navegação rápida) -->
+    <div class="bg-obsidian-900 border-t border-obsidian-800">
+      <div id="type-tabs" class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Grade de Produtos -->
+  <main class="max-w-6xl mx-auto px-4 pt-5">
+    <div id="empty-state" class="hidden text-center py-16 bg-obsidian-850 rounded-2xl border border-obsidian-700">
+      <p class="font-serif text-2xl text-white font-semibold">Nenhum rótulo encontrado</p>
+      <p class="text-sm text-stone-400 mt-1">Tente limpar os filtros ou buscar por outro nome ou código.</p>
+      <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-wine-700 text-white text-sm font-medium hover:bg-wine-600 transition cursor-pointer">
+        Limpar filtros
+      </button>
+    </div>
+
+    <section id="highlights" class="hidden mb-7">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-gold-400 text-lg">★</span>
+        <h2 class="font-serif text-2xl font-semibold text-white">Sugestões da casa</h2>
+      </div>
+      <div id="highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+    <h2 id="all-title" class="hidden font-serif text-xl font-semibold text-white mb-3">Toda a carta</h2>
+
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <!-- Cards gerados via JS -->
+    </div>
+  </main>
+
+  <footer style="text-align: center; padding: 30px 20px; margin-top: 50px; border-top: 1px solid #2a2426; color: #a39e9f; font-family: sans-serif; font-size: 14px;">
+    <div style="margin-bottom: 15px;">
+      <strong style="color: #ffffff; font-size: 16px;">ADEGA EXEMPLO</strong>
+      <p style="margin: 8px 0;">
+        Dúvidas ou pedidos? Fale conosco: 
+        <a href="https://wa.me/__WHATSAPP__" target="_blank" rel="noopener noreferrer" style="color: #e5b869; text-decoration: none;">WhatsApp __WHATSAPP_TEXTO__</a> | 
+        <a href="https://www.instagram.com/adegaexemplo/" target="_blank" rel="noopener noreferrer" style="color: #e5b869; text-decoration: none;">@adegaexemplo</a>
+      </p>
+    </div>
+    <p style="font-size: 12px; color: #757071; margin: 10px 0;">
+      Venda proibida para menores de 18 anos. Se beber, não dirija.
+    </p>
+    <p style="font-size: 12px; color: #a39e9f; margin: 10px 0;">
+      Carta atualizada em <span id="updated-at">__UPDATED__</span>
+    </p>
+    <p style="color: #ffffff; margin-top: 15px;">
+      &copy; __YEAR__ ADEGA EXEMPLO. Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <!-- Barra Flutuante da Sacola -->
+  <div id="cart-bar" class="fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4 pointer-events-none transition-transform duration-200 translate-y-full">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button id="open-cart-btn" class="w-full bg-gradient-to-r from-wine-800 via-wine-700 to-wine-800 hover:from-wine-700 hover:to-wine-600 text-white rounded-2xl shadow-2xl shadow-black/80 border border-wine-500/40 px-4 py-3.5 flex items-center justify-between transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span id="cart-badge-qty" class="w-8 h-8 rounded-xl bg-gold-400 text-obsidian-950 font-extrabold text-sm flex items-center justify-center shadow-xs">0</span>
+          <div class="text-left">
+            <p class="text-xs text-wine-200 font-medium">Sua seleção</p>
+            <p id="cart-bar-subtotal" class="text-sm sm:text-base font-bold text-white">R$ 0,00</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-sm font-semibold bg-black/25 px-3.5 py-2 rounded-xl border border-white/10">
+          Ver pedido e enviar
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal da Sacola / Fechamento WhatsApp -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-lg mx-auto h-full sm:h-auto sm:max-h-[88vh] sm:mt-10 bg-obsidian-900 border border-obsidian-700 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-stone-100">
+      <div class="px-5 py-4 bg-obsidian-950 border-b border-obsidian-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-white">Seu Pedido</h2>
+          <p class="text-xs text-gold-400">Sem cadastro • Finalize direto no WhatsApp</p>
+        </div>
+        <button id="close-cart-btn" class="p-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-stone-300 transition cursor-pointer" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3 bg-obsidian-950/60">
+        <!-- Itens do carrinho -->
+      </div>
+
+      <div class="p-5 bg-obsidian-900 border-t border-obsidian-800 space-y-3">
+        <p class="text-xs text-stone-300">Para agilizar o atendimento, conte quem é você e de onde (opcional):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="customer-name" class="block text-xs font-semibold text-stone-300 mb-1">Seu nome</label>
+            <input id="customer-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex.: Maria Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-wine-600" />
+          </div>
+          <div>
+            <label for="customer-city" class="block text-xs font-semibold text-stone-300 mb-1">Cidade e estado</label>
+            <input id="customer-city" type="text" maxlength="60" autocomplete="address-level2" placeholder="Ex.: Curitiba/PR" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-wine-600" />
+          </div>
+        </div>
+        <div>
+          <label for="customer-note" class="block text-xs font-semibold text-stone-300 mb-1">Observação (opcional)</label>
+          <input id="customer-note" type="text" maxlength="200" placeholder="Ex.: prefiro retirar na loja" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-wine-600" />
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-sm text-stone-400 font-medium">Total estimado</span>
+          <span id="modal-total" class="text-xl font-bold text-gold-400">R$ 0,00</span>
+        </div>
+        <p class="text-[11px] text-stone-500">Valores de tabela. Frete, forma de pagamento e disponibilidade são combinados no atendimento via WhatsApp.</p>
+
+        <div class="flex gap-2 pt-1">
+          <button id="clear-cart-btn" class="px-3.5 py-3 rounded-xl border border-obsidian-700 text-stone-300 text-xs font-semibold hover:bg-obsidian-800 transition cursor-pointer">
+            Limpar
+          </button>
+          <button id="send-whatsapp-btn" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+            Continuar no WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+__SCRIPT__
+  </script>
+</body>
+</html>

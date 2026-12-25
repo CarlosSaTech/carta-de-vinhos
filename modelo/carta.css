@@ -1,0 +1,10 @@
+/* Estilos próprios da carta */
+body { background-color: #0B0B0D; color: #F5F5F7; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* Sugestões da casa: fundo dourado */
+article.hl-card, article.hl-card:hover { background: linear-gradient(135deg, #f6dfa0 0%, #dcae52 100%); border-color: #fff0c2; box-shadow: 0 6px 20px rgba(229,184,105,.28); }
+article.hl-card h2, article.hl-card .hl-price { color: #1d1206; }
+article.hl-card .hl-meta, article.hl-card .hl-meta span { color: #4a2f0b; }
+/* Celular: filtros ficam atrás do botão "Filtros" para não ocupar a tela */
+@media (max-width: 639px) { #filters-panel { display: none; } #filters-panel.open { display: grid; } }

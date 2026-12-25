@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atualizar Carta de Vinhos — Adega Exemplo</title>
+  <link rel="stylesheet" href="css/tailwind.css" />
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen p-4 sm:p-8 font-sans flex items-center justify-center">
+  <div class="w-full max-w-xl bg-stone-900 rounded-3xl border border-stone-800 shadow-2xl p-6 sm:p-8 space-y-6">
+    <!-- Cabeçalho -->
+    <div class="flex items-center gap-4 border-b border-stone-800 pb-5">
+      <div class="w-14 h-14 rounded-2xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 6h20c0 12-4 19-9 20v13h7v3H16v-3h7V26c-5-1-9-8-9-20z' fill='%238b1e3f'/%3E%3C/svg%3E" alt="Adega Exemplo" class="w-full h-full object-contain" />
+      </div>
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Adega Exemplo • Atualização Fácil</span>
+        <h1 class="text-2xl font-bold text-white leading-tight">Atualizar Carta de Vinhos</h1>
+        <p class="text-xs text-stone-400 mt-0.5">Arraste ou escolha a planilha CSV do sistema e baixe o novo site pronto.</p>
+      </div>
+    </div>
+
+    <!-- Passo 1: Área Grande de Arrastar ou Clicar -->
+    <div class="space-y-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+        <span class="text-sm font-bold text-white">Coloque aqui a planilha exportada do sistema (.CSV)</span>
+      </div>
+
+      <label
+        id="drop-zone"
+        for="csv-file"
+        class="block border-2 border-dashed border-stone-700 hover:border-amber-400/80 bg-stone-950/90 hover:bg-stone-950 rounded-2xl p-6 text-center cursor-pointer transition select-none"
+      >
+        <input id="csv-file" type="file" accept=".csv,text/csv" class="hidden" />
+        <div class="mx-auto w-12 h-12 rounded-2xl bg-rose-900/50 border border-rose-700/60 flex items-center justify-center text-rose-300 mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </div>
+        <p class="text-base font-bold text-white">Clique aqui para escolher o arquivo CSV</p>
+        <p class="text-xs text-stone-400 mt-1">ou arraste a planilha do computador e solte dentro deste quadrado</p>
+        <div id="file-badge" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950 border border-emerald-700/70 text-emerald-300 text-xs font-semibold">
+          <span>✓</span>
+          <span id="selected-file-name"></span>
+        </div>
+      </label>
+
+      <p class="text-[11px] text-stone-400 leading-relaxed">
+        O sistema já filtra sozinho apenas itens <strong class="text-stone-200">Ativos</strong> com <strong class="text-stone-200">Estoque disponível &ge; 1</strong> e esconde o saldo para o cliente.
+      </p>
+    </div>
+
+    <!-- Escolha das categorias (aparece depois de ler a planilha) -->
+    <div id="cat-panel" class="hidden space-y-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+        <span class="text-sm font-bold text-white">Escolha o que aparece na carta</span>
+      </div>
+      <div id="cat-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      <p id="cat-summary" class="text-xs text-stone-300"></p>
+      <div id="hl-box" class="mt-1 pt-3 border-t border-stone-700 space-y-2.5">
+        <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-700 hover:border-amber-400/70 cursor-pointer select-none">
+          <span class="flex items-center gap-2.5">
+            <input id="hl-enabled" type="checkbox" class="w-4 h-4 accent-rose-700" />
+            <span class="text-sm font-semibold text-white">★ Sugestões da casa</span>
+          </span>
+          <span id="hl-count" class="text-xs text-stone-400"></span>
+        </label>
+        <div id="hl-body" class="hidden space-y-2">
+          <div id="hl-chips" class="flex flex-wrap gap-2"></div>
+          <input id="hl-search" type="text" placeholder="Buscar vinho para destacar..." class="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+          <div id="hl-results" class="max-h-52 overflow-y-auto rounded-lg border border-stone-700 divide-y divide-stone-800"></div>
+          <p id="hl-hint" class="text-xs text-stone-400"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 2: Botão Grande de Geração -->
+    <div class="space-y-2">
+      <button
+        id="generate-btn"
+        class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+      >
+        <span>3. Baixar Carta Atualizada (arquivo .zip)</span>
+      </button>
+      <p class="text-[11px] text-stone-400 text-center">
+        Salva <strong class="text-stone-200">um único arquivo .zip</strong> na pasta <strong class="text-stone-200">Downloads</strong>, pronto para enviar. Não precisa abrir nem descompactar.
+      </p>
+      <p class="text-center pt-1">
+        <button id="preview-btn" type="button" class="text-[11px] text-stone-400 underline hover:text-stone-200 cursor-pointer">Só quero conferir no computador (baixar o index.html solto)</button>
+      </p>
+    </div>
+
+    <!-- Caixa de Status / Resultado -->
+    <div id="status-box" class="hidden rounded-2xl p-4 border text-sm space-y-2"></div>
+
+    <!-- Lembrete rápido de publicação -->
+    <div class="bg-stone-950/70 border border-stone-800/90 rounded-2xl p-4 text-xs text-stone-300 space-y-1">
+      <p class="font-bold text-amber-400">Como colocar no ar depois de baixar:</p>
+      <p>1. Abra sua pasta <strong>Downloads</strong> e pegue o arquivo <strong>carta-site-(data de hoje).zip</strong>.</p>
+      <p>2. Na Cloudflare, use <strong>Create a new deployment</strong> e arraste esse <strong>.zip</strong> <strong>sem descompactar</strong>.</p>
+    </div>
+
+    <!-- Configuração avançada oculta -->
+    <details class="border-t border-stone-800 pt-4 text-xs text-stone-400">
+      <summary class="cursor-pointer font-semibold text-stone-300 hover:text-white select-none">
+        Configuração avançada (Número do WhatsApp)
+      </summary>
+      <div class="mt-3 space-y-1.5">
+        <label for="wa-input" class="block text-stone-400">Número do WhatsApp (com 55 + DDD):</label>
+        <input
+          id="wa-input"
+          type="text"
+          value="5500000000000"
+          class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-sm text-white"
+        />
+      </div>
+    </details>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/classificacao.js"></script>
+  <script src="js/nomes.js"></script>
+  <script src="js/categorias.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/destaques.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

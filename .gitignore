@@ -1,0 +1,5 @@
+# Nunca publicar planilhas reais nem arquivos gerados
+*.csv
+!exemplos/*.csv
+*.zip
+.env
